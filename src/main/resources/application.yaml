@@ -1,3 +1,10 @@
 spring:
   application:
     name: simple-request-applicatoin
+  ai:
+    ollama:
+      chat:
+        model: qwen3.5:0.8b
+
+application:
+  system-prompt: You are a helpful assistant.

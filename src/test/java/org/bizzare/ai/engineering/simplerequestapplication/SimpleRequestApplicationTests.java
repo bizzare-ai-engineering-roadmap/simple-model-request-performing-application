@@ -1,10 +1,10 @@
-package org.bizzare.ai.engineering.simplerequestapplicatoin;
+package org.bizzare.ai.engineering.simplerequestapplication;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class SimpleRequestApplicatoinApplicationTests {
+class SimpleRequestApplicationTests {
 
     @Test
     void contextLoads() {

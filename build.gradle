@@ -6,7 +6,7 @@ plugins {
 
 group = 'org.bizzare.ai.engineering'
 version = '0.0.1-SNAPSHOT'
-description = 'simple-request-applicatoin'
+description = 'simple-request-application'
 
 java {
     toolchain {
@@ -20,6 +20,9 @@ repositories {
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation(platform("org.springframework.ai:spring-ai-bom:2.1.0"))
+    implementation("org.springframework.ai:spring-ai-starter-model-ollama")
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
     annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
