@@ -6,7 +6,7 @@ plugins {
 
 group = 'org.bizzare.ai.engineering'
 version = '0.0.1-SNAPSHOT'
-description = 'simple-request-applicatoin'
+description = 'simple-request-application'
 
 java {
     toolchain {
