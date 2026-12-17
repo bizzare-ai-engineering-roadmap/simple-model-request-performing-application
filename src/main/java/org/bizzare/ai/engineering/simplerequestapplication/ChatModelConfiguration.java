@@ -1,6 +1,7 @@
 package org.bizzare.ai.engineering.simplerequestapplication;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,6 +17,14 @@ public class ChatModelConfiguration {
     public ChatClient defaultChatClient(ChatClient.Builder chatClientBuilder, @Value("${application.system-prompt}") String systemPrompt) {
         return chatClientBuilder
                 .defaultSystem(systemPrompt)
+                .defaultAdvisors(new SimpleLoggerAdvisor(
+                        _ -> "NOOP for Chat Request",
+                        chatResponse -> {
+                            Integer totalTokens = chatResponse.getMetadata().getUsage().getTotalTokens();
+                            return "Total tokens: " + totalTokens;
+                        },
+                        0
+                ))
                 .defaultTools(new DateTimeTool())
                 .build();
     }
