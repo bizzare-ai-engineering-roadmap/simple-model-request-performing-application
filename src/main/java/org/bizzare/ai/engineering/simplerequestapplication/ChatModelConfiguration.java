@@ -14,7 +14,10 @@ public class ChatModelConfiguration {
     /// @return configured ChatClient
     @Bean
     public ChatClient defaultChatClient(ChatClient.Builder chatClientBuilder, @Value("${application.system-prompt}") String systemPrompt) {
-        return chatClientBuilder.defaultSystem(systemPrompt).build();
+        return chatClientBuilder
+                .defaultSystem(systemPrompt)
+                .defaultTools(new DateTimeTool())
+                .build();
     }
 
 }
